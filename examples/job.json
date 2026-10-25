@@ -1,0 +1,9 @@
+{
+  "company": "Example Hiring Company",
+  "title": "Software Engineer",
+  "location": "Example City",
+  "url": "https://example.com/jobs/demo",
+  "description": "Build Python APIs and React and TypeScript interfaces. Evaluate retrieval quality, maintain automated tests, and collaborate on software delivery. This is a fictional demonstration, not a live vacancy.",
+  "source": "fictional-example",
+  "historical": true
+}

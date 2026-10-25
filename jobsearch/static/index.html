@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Fieldwork · Career workspace</title><link rel="stylesheet" href="/static/style.css"><script defer src="/static/app.js"></script></head>
+<body>
+<aside class="sidebar"><a class="brand" href="/">f<span>Fieldwork</span></a><div class="workspace-label">Your career workspace</div>
+<nav aria-label="Main navigation"><button class="active" data-view="pipeline"><span>▦</span> Opportunities <b id="nav-count">0</b></button><button data-view="applications"><span>↗</span> Applications</button><button data-view="interviews"><span>◷</span> Interviews</button><button data-view="sources"><span>⌁</span> Discovery sources</button><button data-view="profile"><span>◇</span> Career evidence</button></nav>
+<div class="sidebar-bottom"><div class="local-dot">Local workspace</div><p>Your configured locations</p><small>Private local tracker</small></div></aside>
+<main><header class="topbar"><div>Career / <span id="breadcrumb">Opportunities</span></div><div class="top-actions"><span id="date"></span><button id="sync" class="quiet">Sync replies</button><div class="avatar">AH</div></div></header>
+<section class="page-heading"><div><p class="eyebrow">Your next chapter</p><h1 id="page-title">Work worth pursuing.</h1><p id="page-subtitle">A focused search. A considered application. One place to keep moving.</p></div><div class="heading-actions"><button id="import-open" class="secondary">+ Import a role</button><button id="discover" class="primary">Find opportunities <span>↗</span></button></div></section>
+<div id="notice" role="status" hidden></div>
+<section id="stats" class="stats" aria-label="Application statistics"></section>
+<section id="content"></section>
+<footer><span>Evidence-backed applications, from discovery to interview.</span><span>Private · Stored on this computer</span></footer></main>
+<dialog id="job-dialog"><div id="job-detail"></div></dialog>
+<dialog id="import-dialog"><form id="import-form"><div class="modal-heading"><div><p class="eyebrow">Add to your pipeline</p><h2>Import an opportunity</h2></div><button type="button" class="close" data-close="import-dialog" aria-label="Close">×</button></div><p class="muted">Paste an employer URL to read structured job data, or include the full description from LinkedIn or another listing.</p><label>Job URL<input name="url" type="url" required placeholder="https://company.com/careers/role"></label><div class="form-grid"><label>Company<input name="company" placeholder="Company name"></label><label>Role title<input name="title" placeholder="Senior AI Engineer"></label></div><label>Location<input name="location" placeholder="Helsinki, Finland"></label><label>Full job description<textarea name="description" rows="8" placeholder="Paste the job description, requirements and application instructions."></textarea></label><button class="primary" type="submit">Import role</button></form></dialog>
+<dialog id="action-dialog"><form id="action-form"><div class="modal-heading"><h2 id="action-title"></h2><button type="button" class="close" data-close="action-dialog" aria-label="Close">×</button></div><div id="action-fields"></div><button class="primary" type="submit">Save</button></form></dialog>
+</body></html>

@@ -1,0 +1,62 @@
+{
+  "name": "Alex Example",
+  "email": "alex@example.com",
+  "phone": "+1 202-555-0100",
+  "location": "Example City",
+  "linkedin": "https://example.com/profile",
+  "github": "https://example.com/projects",
+  "work_authorization": null,
+  "requires_sponsorship": null,
+  "finnish_proficiency": null,
+  "notice_period": null,
+  "salary_expectation": null,
+  "education": [
+    {
+      "institution": "Example University",
+      "qualification": "BSc, Computer Science",
+      "dates": "2016 - 2020"
+    }
+  ],
+  "experience": [
+    {
+      "id": "current",
+      "company": "Example Current Employer",
+      "title": "Software Engineer",
+      "dates": "2023 - Present"
+    },
+    {
+      "id": "previous",
+      "company": "Example Studio",
+      "title": "Software Developer",
+      "dates": "2021 - 2023"
+    },
+    {
+      "id": "research",
+      "company": "Example Research Lab",
+      "title": "Research Assistant",
+      "dates": "2020 - 2021"
+    }
+  ],
+  "tracks": {
+    "ai": {
+      "headline": "Software Engineer",
+      "summary": "Software engineer with experience building Python services and web interfaces."
+    },
+    "ml": {
+      "headline": "Software Engineer",
+      "summary": "Software engineer with experience building Python services and web interfaces."
+    },
+    "software": {
+      "headline": "Software Engineer",
+      "summary": "Software engineer with experience building Python services and web interfaces."
+    },
+    "fde": {
+      "headline": "Software Engineer",
+      "summary": "Software engineer with experience building Python services and web interfaces."
+    }
+  },
+  "review_notes": [
+    "Fictional demonstration data. Replace every fact before real applications."
+  ],
+  "skill_evidence": []
+}

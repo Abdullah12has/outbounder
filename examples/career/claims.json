@@ -1,0 +1,96 @@
+[
+  {
+    "id": "current-role",
+    "experience_id": "current",
+    "bullet": "Software engineering.",
+    "quote": "Software engineering.",
+    "source": "docs/evidence.md",
+    "tags": [
+      "software"
+    ],
+    "tracks": [
+      "ai",
+      "ml",
+      "software",
+      "fde"
+    ],
+    "status": "usable",
+    "evidence_level": "fictional_example"
+  },
+  {
+    "id": "previous-api",
+    "experience_id": "previous",
+    "bullet": "Built a Python API for a sample catalog.",
+    "quote": "Built a Python API for a sample catalog.",
+    "source": "docs/evidence.md",
+    "tags": [
+      "Python",
+      "FastAPI"
+    ],
+    "tracks": [
+      "ai",
+      "ml",
+      "software",
+      "fde"
+    ],
+    "status": "usable",
+    "evidence_level": "fictional_example"
+  },
+  {
+    "id": "previous-ui",
+    "experience_id": "previous",
+    "bullet": "Built React and TypeScript interfaces for a sample catalog.",
+    "quote": "Built React and TypeScript interfaces for a sample catalog.",
+    "source": "docs/evidence.md",
+    "tags": [
+      "React",
+      "TypeScript"
+    ],
+    "tracks": [
+      "ai",
+      "ml",
+      "software",
+      "fde"
+    ],
+    "status": "usable",
+    "evidence_level": "fictional_example"
+  },
+  {
+    "id": "research-eval",
+    "experience_id": "research",
+    "bullet": "Evaluated retrieval methods on a sample dataset.",
+    "quote": "Evaluated retrieval methods on a sample dataset.",
+    "source": "docs/evidence.md",
+    "tags": [
+      "RAG",
+      "evaluation"
+    ],
+    "tracks": [
+      "ai",
+      "ml",
+      "software",
+      "fde"
+    ],
+    "status": "usable",
+    "evidence_level": "fictional_example"
+  },
+  {
+    "id": "project-tests",
+    "experience_id": "project",
+    "bullet": "Added automated tests to a personal demo application.",
+    "quote": "Added automated tests to a personal demo application.",
+    "source": "docs/evidence.md",
+    "tags": [
+      "testing",
+      "Python"
+    ],
+    "tracks": [
+      "ai",
+      "ml",
+      "software",
+      "fde"
+    ],
+    "status": "usable",
+    "evidence_level": "fictional_example"
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "cities": [
+    "Example City"
+  ],
+  "remote_country": null,
+  "excluded_employers": [
+    "Example Current Employer"
+  ],
+  "excluded_domains": [],
+  "role_terms": [
+    "software",
+    "developer",
+    "AI",
+    "ML",
+    "engineer"
+  ],
+  "salary_min_eur_year": null,
+  "work_mode": "any",
+  "max_discovery_pages": 8,
+  "max_prepared_per_run": 5,
+  "followup_business_days": 7,
+  "timezone": "UTC"
+}
