@@ -2,8 +2,8 @@
   {
     "id": "current-role",
     "experience_id": "current",
-    "bullet": "Software engineering.",
-    "quote": "Software engineering.",
+    "bullet": "Builds and maintains internal software tools.",
+    "quote": "Builds and maintains internal software tools.",
     "source": "docs/evidence.md",
     "tags": [
       "software"
@@ -20,8 +20,8 @@
   {
     "id": "previous-api",
     "experience_id": "previous",
-    "bullet": "Built a Python API for a sample catalog.",
-    "quote": "Built a Python API for a sample catalog.",
+    "bullet": "Built a Python and FastAPI catalog service so support staff could look up items by identifier and filter by availability.",
+    "quote": "Built a Python and FastAPI catalog service so support staff could look up items by identifier and filter by availability.",
     "source": "docs/evidence.md",
     "tags": [
       "Python",
@@ -39,8 +39,8 @@
   {
     "id": "previous-ui",
     "experience_id": "previous",
-    "bullet": "Built React and TypeScript interfaces for a sample catalog.",
-    "quote": "Built React and TypeScript interfaces for a sample catalog.",
+    "bullet": "Built a React and TypeScript catalog interface with keyboard-accessible filters and clear empty and error states.",
+    "quote": "Built a React and TypeScript catalog interface with keyboard-accessible filters and clear empty and error states.",
     "source": "docs/evidence.md",
     "tags": [
       "React",
@@ -58,8 +58,8 @@
   {
     "id": "research-eval",
     "experience_id": "research",
-    "bullet": "Evaluated retrieval methods on a sample dataset.",
-    "quote": "Evaluated retrieval methods on a sample dataset.",
+    "bullet": "Compared keyword and dense retrieval on a labeled sample dataset and documented where each method missed relevant results.",
+    "quote": "Compared keyword and dense retrieval on a labeled sample dataset and documented where each method missed relevant results.",
     "source": "docs/evidence.md",
     "tags": [
       "RAG",
@@ -77,8 +77,8 @@
   {
     "id": "project-tests",
     "experience_id": "project",
-    "bullet": "Added automated tests to a personal demo application.",
-    "quote": "Added automated tests to a personal demo application.",
+    "bullet": "Added Python integration tests for catalog filtering, including empty results and invalid query parameters.",
+    "quote": "Added Python integration tests for catalog filtering, including empty results and invalid query parameters.",
     "source": "docs/evidence.md",
     "tags": [
       "testing",
@@ -91,6 +91,7 @@
       "fde"
     ],
     "status": "usable",
-    "evidence_level": "fictional_example"
+    "evidence_level": "fictional_example",
+    "project_title": "Catalog test project"
   }
 ]

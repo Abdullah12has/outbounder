@@ -1,0 +1,14 @@
+{
+  "job_id": "f47e84018156554f",
+  "listing_hash": "241080240fa2e73c8e33a43328a8b16b6d580ab73906d8e98de44f2772b74b6c",
+  "headline": "Full-Stack Software Engineer",
+  "summary": "Software engineer with experience building a Python catalog API and its React and TypeScript interface. Added integration tests for catalog filtering and evaluated keyword and dense retrieval during a research role.",
+  "summary_claim_ids": ["previous-api", "previous-ui", "project-tests", "research-eval"],
+  "experience_sections": [
+    {"title": "Industry experience", "ids": ["current", "previous"]},
+    {"title": "Research experience", "ids": ["research"]}
+  ],
+  "skills": ["Python", "FastAPI", "React", "TypeScript"],
+  "layout": "two-page",
+  "page_break_before": "Research experience"
+}

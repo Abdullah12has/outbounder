@@ -38,15 +38,10 @@ Keep personal changes in the local files, **not examples/**. Back up career/, co
 
 ## Try a safe demo
 
-After init:
-
-```sh
-uv run python -m jobsearch import --file examples/job.json
-uv run python -m jobsearch list
-uv run python -m jobsearch prepare JOB_ID --track software
-```
-
-Replace JOB_ID with the ID printed by import/list. The demo listing is marked historical and cannot be submitted through the tracker. Open its generated PDF in applications/JOB_ID/VERSION/. Never use the fictional CV for a real job.
+Use a fresh checkout with the fictional profile still in place. Follow the
+[worked CV example](guides/cv-demo.md) to reproduce a two-page PDF from a sample
+job, master CV, source notes, claim bank and editorial brief. The guide includes
+an agent prompt and an editable LaTeX template for the same fictional candidate.
 
 ## Skills and workflow
 

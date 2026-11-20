@@ -1,0 +1,70 @@
+% Standalone Latin Modern CV using fictional catalog-demo data.
+\documentclass[a4paper,10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[left=42pt,right=42pt,top=36pt,bottom=36pt]{geometry}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{needspace}
+
+\definecolor{contactblue}{RGB}{0,32,110}
+\hypersetup{colorlinks=true,urlcolor=contactblue,pdftitle={Alex Example - CV},pdfauthor={Alex Example}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=12pt,itemsep=4pt,topsep=3pt}
+\newcommand{\cvsection}[1]{%
+  \par\addvspace{7pt}\Needspace{36pt}\textbf{\MakeUppercase{#1}}%
+  \par\vspace{3pt}\hrule height .4pt\vspace{4pt}}
+\newcommand{\cvrole}[3]{%
+  \par\addvspace{3pt}\Needspace{30pt}\textbf{#1}, #2\hfill\textit{#3}\par}
+
+\begin{document}
+\fontsize{11}{14}\selectfont
+{\centering\Large\bfseries Alex Example\par}\vspace{4pt}
+{\centering
+Full-Stack Software Engineer\par
+Example City \enspace|\enspace \href{mailto:alex@example.com}{alex@example.com}
+\enspace|\enspace +1 202-555-0100\par
+\href{https://example.com/profile}{example.com/profile}
+\enspace|\enspace \href{https://example.com/projects}{example.com/projects}\par}
+\vspace{6pt}
+
+Software engineer with experience building a Python catalog API and its React and
+TypeScript interface. Added integration tests for catalog filtering and evaluated
+keyword and dense retrieval during a research role.
+
+\cvsection{Technical skills}
+Python, FastAPI, React, TypeScript
+
+\cvsection{Industry experience}
+\cvrole{Software Engineer}{Example Current Employer}{2023 -- Present}
+\begin{itemize}
+  \item Builds and maintains internal software tools.
+\end{itemize}
+\cvrole{Software Developer}{Example Studio}{2021 -- 2023}
+\begin{itemize}
+  \item Built a Python and FastAPI catalog service so support staff could look up
+        items by identifier and filter by availability.
+  \item Built a React and TypeScript catalog interface with keyboard-accessible
+        filters and clear empty and error states.
+\end{itemize}
+
+\newpage
+\cvsection{Research experience}
+\cvrole{Research Assistant}{Example Research Lab}{2020 -- 2021}
+\begin{itemize}
+  \item Compared keyword and dense retrieval on a labeled sample dataset and
+        documented where each method missed relevant results.
+\end{itemize}
+
+\cvsection{Selected research and projects}
+\textbf{Catalog test project}
+\begin{itemize}
+  \item Added Python integration tests for catalog filtering, including empty
+        results and invalid query parameters.
+\end{itemize}
+
+\cvsection{Education}
+\cvrole{BSc, Computer Science}{Example University}{2016 -- 2020}
+\end{document}

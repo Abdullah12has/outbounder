@@ -85,8 +85,8 @@ def test_cv_uses_selected_evidence_and_retains_every_role(job):
     result = workflow.prepare(job["id"], claim_ids=["previous-api"])
     folder = settings.ARTIFACTS / job["id"] / result["package"]["version"]
     text = (folder / "cv.txt").read_text()
-    assert "Built a Python API" in text
-    assert "Built React" not in text
+    assert "Built a Python and FastAPI catalog service" in text
+    assert "Built a React and TypeScript catalog interface" not in text
     for role in settings.profile()["experience"]:
         assert role["company"] in text and role["dates"] in text
 
