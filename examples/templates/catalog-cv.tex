@@ -1,26 +1,26 @@
-% Standalone Latin Modern CV using fictional catalog-demo data.
 \documentclass[a4paper,10pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage[left=42pt,right=42pt,top=36pt,bottom=36pt]{geometry}
+\usepackage[left=31pt,right=38pt,top=20pt,bottom=30pt]{geometry}
 \usepackage{enumitem}
 \usepackage{xcolor}
 \usepackage{hyperref}
 \usepackage{needspace}
-
 \definecolor{contactblue}{RGB}{0,32,110}
-\hypersetup{colorlinks=true,urlcolor=contactblue,pdftitle={Alex Example - CV},pdfauthor={Alex Example}}
+\hypersetup{colorlinks=true,urlcolor=contactblue,pdftitle={Example CV},pdfauthor={Example Candidate}}
 \urlstyle{same}
+\pagestyle{empty}
 \setlength{\parindent}{0pt}
-\setlist[itemize]{leftmargin=12pt,itemsep=4pt,topsep=3pt}
-\newcommand{\cvsection}[1]{%
-  \par\addvspace{7pt}\Needspace{36pt}\textbf{\MakeUppercase{#1}}%
-  \par\vspace{3pt}\hrule height .4pt\vspace{4pt}}
-\newcommand{\cvrole}[3]{%
-  \par\addvspace{3pt}\Needspace{30pt}\textbf{#1}, #2\hfill\textit{#3}\par}
-
+\setlength{\parskip}{0pt}
+\setlist[itemize]{label=$\bullet$,leftmargin=10pt,labelsep=4pt,itemsep=0pt,parsep=0pt,topsep=0pt,partopsep=0pt}
+% Reusable layout primitives. Dates stay at the right; only titles are bold.
+\newcommand{\cvsection}[1]{\par\addvspace{7pt}\Needspace{36pt}\textbf{\MakeUppercase{#1}}\par\vspace{3pt}\hrule height .4pt\vspace{4pt}}
+\newcommand{\cvrole}[3]{\par\Needspace{30pt}\textbf{#1}, #2\hfill\textit{#3}\par}
+\newcommand{\cvproject}[1]{\par\addvspace{2pt}\Needspace{30pt}\textbf{#1}\par}
+\newcommand{\cveducation}[4]{\par\Needspace{26pt}\textbf{#1}, #2, #4\hfill\textit{#3}\par}
+\newcommand{\cvskill}[2]{\textbf{#1}: #2\par}
 \begin{document}
-\fontsize{11}{14}\selectfont
+\fontsize{10}{12}\selectfont
 {\centering\Large\bfseries Alex Example\par}\vspace{4pt}
 {\centering
 Full-Stack Software Engineer\par
@@ -50,7 +50,7 @@ Python, FastAPI, React, TypeScript
         filters and clear empty and error states.
 \end{itemize}
 
-\newpage
+
 \cvsection{Research experience}
 \cvrole{Research Assistant}{Example Research Lab}{2020 -- 2021}
 \begin{itemize}

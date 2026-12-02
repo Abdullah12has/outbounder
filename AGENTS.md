@@ -36,3 +36,7 @@ Outreach is at most five nonempty lines/75 words including greeting/signature, w
 Run `uv run pytest -q`, `uv run ruff check jobsearch tests scripts`, and `uv run python scripts/check_public.py`. Never commit career/, config/, docs/, data/, applications/, out/, credentials, browser sessions or source clones. Keep examples/ fictional. Do not force-add ignored data. No public server deployment: serve on loopback only.
 
 Preserve validation, transactional delivery accounting and source provenance. Do not add AI attribution trailers to commits. Do not publish or push without user authorization for that operation.
+
+## Default CV layout
+
+Use `examples/templates/catalog-cv.tex` for tailored CVs. Compile one A4 page with 10 pt Latin Modern type, 12 pt leading, compact bullets and no forced page break. Use the available space for relevant, sourced accomplishments. Check the rendered page, extracted text and page count before delivery. Follow explicit user or employer format requirements when they differ.

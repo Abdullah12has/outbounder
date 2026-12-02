@@ -13,6 +13,6 @@ Select only usable, source-backed claim IDs. Verify each quote in its source. Re
 
 Run `uv run python -m jobsearch prepare JOB_ID --track software --claims ID1,ID2 --editorial BRIEF.json --preview` for a comparison without replacing a submission. Omit --preview to create the current package for an unsubmitted role. Supported tracks are ai, ml, software and fde.
 
-Read the generated cv.md and extracted PDF text. Render or open every PDF page with available tools and inspect clipping, spacing, dates, readability and links. The PDF is one or two pages; a forced two-page brief requires a real section break. If visual tools are unavailable, state that visual review remains incomplete. A page-count check is not visual review.
+Read the generated cv.md and extracted PDF text. Render or open every PDF page with available tools and inspect clipping, spacing, dates, readability and links. Use the compact single-page LaTeX template in `examples/templates/catalog-cv.tex` for the final CV, following the layout rule in AGENTS.md. Keep the candidate-specific LaTeX and PDF in the private application folder. If visual tools are unavailable, state that visual review remains incomplete. A page-count check is not visual review.
 
 Check evidence.json and manifest.json, then hand off to job-tailor. Never treat a generated package as ready to submit without content and visual review. Do not submit in this skill.
