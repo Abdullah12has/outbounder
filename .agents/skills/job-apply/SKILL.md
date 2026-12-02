@@ -14,3 +14,5 @@ Map observed fields to profile keys using `uv run python -m jobsearch form-plan 
 Set `status JOB_ID applying` before the authorized attempt. Upload the reviewed employer-facing CV and letter only; never upload evidence.json, raw sources, account secrets or internal logs. Inspect the final form and submit once within the user's scope.
 
 Record `status JOB_ID applied --receipt REAL_CONFIRMATION` only after actual confirmation. For an ambiguous result use `status JOB_ID submission_uncertain`, inspect the provider's confirmation/history and reconcile before retrying. Never retry a potentially completed submission automatically. Respect existing company interview/offer context; an additional application needs deliberate review and --acknowledge-existing-process with a meaningful note.
+
+Before filling the form, check the private dated application facts described in guides/setup.md for updated answers and employer-specific disclosure limits.

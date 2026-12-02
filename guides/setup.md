@@ -19,3 +19,7 @@ Sources start empty. Example shape (replace the fictional board identifier with 
 Providers: greenhouse, lever, ashby. Career-page/search entries are links for agent/manual discovery; they are not automatically scraped as board APIs.
 
 The default PDFs use Latin-script serif fonts. Inspect non-English names and accented characters carefully; non-Latin scripts need a renderer font change. A source quote passing doctor does not establish CV visual quality.
+
+## Confirmed form answers
+
+Keep dated confirmations in an ignored file such as `career/application-facts.md`. Record the answer, confirmation date, employer or form it applies to, and any disclosure limits. Check this file against the generated answers before filling a live form. Use the most recent applicable confirmation and ask about required unknowns. Keep reusable profile fields current. Free-form notes are reviewed by the applicant or agent and are not automatically imported.

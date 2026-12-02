@@ -12,6 +12,7 @@ Prefix commands below with `uv run python -m jobsearch`. Replace uppercase place
 | search 'query' | Search private evidence |
 | prepare JOB_ID --track software | Generate a draft package |
 | prepare JOB_ID --claims ID1,ID2 --editorial FILE.json --preview | Evidence-selected comparison |
+| reuse-cv TARGET_JOB SOURCE_JOB --pdf-sha256 HASH | Create a target package using the exact reviewed PDF from the source job |
 | edit-letter JOB_ID --file LETTER.md | Version a reviewed letter |
 | form-plan JOB_ID --file FIELDS.json | Map observed form fields |
 | status JOB_ID shortlisted | Prioritize a role |

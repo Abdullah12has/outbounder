@@ -12,18 +12,13 @@ uv run python -m jobsearch prepare f47e84018156554f --track software \
   --editorial examples/cv-editorial.json --preview
 ```
 
-Open `cv.pdf` in the package directory printed by the last command. Expect two
-pages. Page one introduces Alex Example and shows the skills and both industry
-roles. Page two has the research role, test project and education. Compare `cv.txt`
-with the chosen claims and inspect both PDF pages. The CLI uses ReportLab and
-requires no LaTeX installation.
+Open `cv.pdf` in the package directory printed by the last command. The default PDF fits one A4 page. Inspect the rendered page and compare extracted text with the selected claims. The package includes the LaTeX source and records the PDF hash before it is selected for upload.
 
 ## Give this prompt to your agent
 
 > Read AGENTS.md, the create-cv skill, and this guide. Reproduce the catalog CV
 > with the supplied fictional data. Read the full job description and map each
-> requirement to a claim and its source. Open the generated PDF, inspect both
-> pages, and check the extracted text against the profile and selected claims.
+> requirement to a claim and its source. Open the generated PDF, inspect its layout, and check the extracted text against the profile and selected claims.
 > Then use this workflow with my own verified profile, evidence and target job.
 > Keep my exact roles and dates, ask about unknown facts, and prepare a preview
 > for review. Do not submit applications or send messages.
@@ -46,7 +41,7 @@ The [profile](../examples/career/profile.json) supplies roles, dates, education
 and contact fields. The [claim bank](../examples/career/claims.json) ties each
 bullet to an exact quote in the [source notes](../examples/docs/evidence.md).
 The [editorial brief](../examples/cv-editorial.json) controls the summary,
-sections, skills and page break. The CLI binds it to this job's ID and listing
+sections, skills and section order. The CLI binds it to this job's ID and listing
 hash. For a different job, use the values from `show JOB_ID` and choose claims
 that support the new brief. Keep your personal inputs in the ignored workspace
 directories.
@@ -63,6 +58,4 @@ pdflatex -interaction=nonstopmode -halt-on-error -no-shell-escape \
   -output-directory=out examples/templates/catalog-cv.tex
 ```
 
-Open `out/catalog-cv.pdf`. Edit a local copy of the source when using the
-layout for your own CV. The CLI preview uses its own renderer, so typography and
-spacing differ between the two PDFs.
+Open `out/catalog-cv.pdf` to see the standalone fictional example. For a tailored application, use the versioned PDF from `prepare`, which uses the same template preamble.

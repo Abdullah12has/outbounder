@@ -8,6 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
+      - run: sudo apt-get update && sudo apt-get install -y texlive-latex-extra lmodern
       - run: uv sync --locked --python 3.11
       - run: uv run pytest -q
       - run: uv run ruff check jobsearch tests scripts

@@ -27,6 +27,10 @@ def main():
     prep.add_argument("--claims", help="Comma-separated evidence IDs")
     prep.add_argument("--editorial", type=Path, help="Source-reviewed role-specific CV brief JSON")
     prep.add_argument("--preview", action="store_true", help="Create a comparison package without replacing tracker state")
+    reuse = commands.add_parser("reuse-cv", help="Prepare with an unchanged reviewed CV")
+    reuse.add_argument("job_id")
+    reuse.add_argument("source_job_id")
+    reuse.add_argument("--pdf-sha256", required=True)
     letter = commands.add_parser("edit-letter")
     letter.add_argument("job_id")
     letter.add_argument("--file", type=Path, required=True)
@@ -112,6 +116,8 @@ def main():
                 result = discovery.import_url(args.url, args.company, args.title, args.location)
             else:
                 raise ValueError("Supply --file or --url")
+        elif c == "reuse-cv":
+            result = workflow.prepare(args.job_id, reviewed=(args.source_job_id, args.pdf_sha256))
         elif c == "prepare":
             result = workflow.prepare(args.job_id, args.track, args.claims.split(",") if args.claims else None,
                                       json.loads(args.editorial.read_text()) if args.editorial else None, args.preview)

@@ -8,7 +8,5 @@
     {"title": "Industry experience", "ids": ["current", "previous"]},
     {"title": "Research experience", "ids": ["research"]}
   ],
-  "skills": ["Python", "FastAPI", "React", "TypeScript"],
-  "layout": "two-page",
-  "page_break_before": "Research experience"
+  "skills": ["Python", "FastAPI", "React", "TypeScript"]
 }

@@ -1,113 +1,93 @@
 import hashlib
 import html
+import shutil
+import subprocess
+from pathlib import Path
 
 from pypdf import PdfReader
-from reportlab.lib import colors
-from reportlab.lib.enums import TA_CENTER, TA_JUSTIFY, TA_RIGHT
-from reportlab.lib.pagesizes import A4
-from reportlab.lib.styles import ParagraphStyle
-from reportlab.lib.units import mm
-from reportlab.platypus import HRFlowable, PageBreak, Paragraph, SimpleDocTemplate, Table, TableStyle
 
 from . import settings
 
 
-def write_pdf(path, blocks, editorial=None):
-    editorial = editorial or {}
-    styles = {
-        "name": ParagraphStyle(
-            "name",
-            fontName="Times-Bold",
-            fontSize=20,
-            leading=24,
-            textColor=colors.black,
-            alignment=TA_CENTER,
-            spaceAfter=4,
-        ),
-        "headline": ParagraphStyle("headline", fontName="Times-Italic", fontSize=11, leading=14, spaceAfter=4, alignment=TA_CENTER),
-        "contact": ParagraphStyle("contact", fontName="Times-Roman", fontSize=9.5, leading=12, spaceAfter=4, alignment=TA_CENTER),
-        "heading": ParagraphStyle(
-            "heading",
-            fontName="Times-Bold",
-            fontSize=11,
-            leading=14,
-            spaceBefore=10,
-            spaceAfter=2,
-            keepWithNext=True,
-            textColor=colors.black,
-        ),
-        "role": ParagraphStyle(
-            "role", fontName="Times-Bold", fontSize=11, leading=14, spaceBefore=7, spaceAfter=3, keepWithNext=True
-        ),
-        "date": ParagraphStyle("date", fontName="Times-Italic", fontSize=10, leading=14, alignment=TA_RIGHT),
-        "context": ParagraphStyle(
-            "context", fontName="Times-Italic", fontSize=10, leading=13,
-            spaceAfter=5, keepWithNext=True, alignment=TA_JUSTIFY,
-        ),
-        "body": ParagraphStyle("body", fontName="Times-Roman", fontSize=11, leading=14, spaceAfter=5, alignment=TA_JUSTIFY),
-        "bullet": ParagraphStyle(
-            "bullet", fontName="Times-Roman", fontSize=11, leading=14, leftIndent=10, firstLineIndent=0,
-            bulletIndent=0, bulletFontName="Times-Roman", bulletFontSize=9, spaceAfter=4, alignment=TA_JUSTIFY
-        ),
-    }
-    story = []
-    for kind, text in blocks:
-        if kind == "role" and " | " in text:
-            title, dates = text.rsplit(" | ", 1)
-            width = A4[0] - 36 * mm - 12  # Match the document frame's six-point padding on each side.
-            row = Table([[Paragraph(html.escape(title), styles["role"]), Paragraph(html.escape(dates), styles["date"])]],
-                        colWidths=[width * .73, width * .27], spaceBefore=7, spaceAfter=3)
-            row.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"),
-                                     ("LEFTPADDING", (0, 0), (-1, -1), 0),
-                                     ("RIGHTPADDING", (0, 0), (-1, -1), 0),
-                                     ("TOPPADDING", (0, 0), (-1, -1), 0),
-                                     ("BOTTOMPADDING", (0, 0), (-1, -1), 0)]))
-            row.keepWithNext = True
-            story.append(row)
-            continue
-        if kind == "heading":
-            if text == editorial.get("page_break_before"):
-                story.append(PageBreak())
-            story.append(Paragraph(html.escape(text.upper()), styles[kind]))
-            rule = HRFlowable(width="100%", thickness=.4, color=colors.black, spaceAfter=5)
-            rule.keepWithNext = True
-            story.append(rule)
-            continue
-        escaped = html.escape(text)
-        if kind == "contact" and text.startswith("https://"):
-            escaped = " | ".join(f'<link href="{html.escape(url, quote=True)}">{html.escape(url)}</link>' for url in text.split(" | "))
-        if kind == "bullet":
-            story.append(Paragraph(html.escape(text.removeprefix("- ")), styles[kind], bulletText="•"))
-        else:
-            story.append(Paragraph(escaped, styles[kind]))
-    doc = SimpleDocTemplate(
-        str(path),
-        pagesize=A4,
-        rightMargin=18 * mm,
-        leftMargin=18 * mm,
-        topMargin=15 * mm,
-        bottomMargin=15 * mm,
-        title=f"{settings.profile()['name']} - CV",
-        author=settings.profile()["name"],
-    )
-    doc.build(story)
-    reader = PdfReader(str(path))
-    text = "\n".join(p.extract_text() or "" for p in reader.pages)
-    return {
-        "pages": len(reader.pages),
-        "extractable_text": text,
-        "warnings": ["CV exceeds two pages"] if len(reader.pages) > 2 else [],
-    }
-
+def latex_escape(text):
+    text = text.replace("–", "-").replace("—", " - ").replace("’", "'").replace("“", '"').replace("”", '"')
+    replacements = {"\\": r"\textbackslash{}", "&": r"\&", "%": r"\%", "$": r"\$", "#": r"\#",
+                    "_": r"\_", "{": r"\{", "}": r"\}", "~": r"\textasciitilde{}", "^": r"\textasciicircum{}"}
+    return "".join(replacements.get(c, c) for c in text)
 
 
 def write_reference_pdf(folder, blocks, editorial=None):
-    """Render with the bundled PDF library and record the master revision."""
-    result = write_pdf(folder / "cv.pdf", blocks, editorial)
-    if (editorial or {}).get("layout") == "two-page" and result["pages"] != 2:
+    """Render reviewed blocks in the user's reference layout; retain source and master revision."""
+    template = (settings.ROOT / "examples/templates/catalog-cv.tex").read_text()
+    preamble = template.split(r"\begin{document}", 1)[0]
+    name = latex_escape(settings.profile()["name"])
+    preamble = preamble.replace("pdftitle={Example CV},pdfauthor={Example Candidate}",
+                                "pdftitle={CV},pdfauthor={" + name + "}")
+    editorial = editorial or {}
+    two_page = editorial.get("layout") == "two-page"
+    if two_page:
+        preamble += r"\geometry{left=42pt,right=42pt,top=36pt,bottom=36pt}" + "\n"
+        preamble += r"\setlist[itemize]{itemsep=4pt,topsep=3pt}" + "\n"
+        preamble += r"\pagestyle{plain}" + "\n"
+    master_hash = hashlib.sha256((settings.ROOT / "career/master-cv.md").read_bytes()).hexdigest()
+    lines = [f"% Master reference SHA256: {master_hash}", preamble, r"\begin{document}",
+             r"\fontsize{11}{14}\selectfont" if two_page else r"\fontsize{10}{12}\selectfont"]
+    in_list = False
+    for kind, text in blocks:
+        if kind != "bullet" and in_list:
+            lines.append(r"\end{itemize}")
+            in_list = False
+        escaped = latex_escape(text)
+        if kind == "name":
+            lines.append(r"{\centering\Large\bfseries " + escaped + r"\par}\vspace{4pt}")
+        elif kind in {"headline", "contact"}:
+            if kind == "contact" and text.startswith("https://"):
+                escaped = r"\enspace | \enspace".join(r"\href{" + latex_escape(url) + "}{" + latex_escape(url.removeprefix("https://").rstrip("/")) + "}" for url in text.split(" | "))
+            elif kind == "contact":
+                email = settings.profile()["email"]
+                escaped = escaped.replace(latex_escape(email), r"\href{mailto:" + latex_escape(email) + "}{" + latex_escape(email) + "}")
+            lines.append(r"{\centering\fontsize{10}{12}\selectfont " + escaped + r"\par}")
+        elif kind == "heading":
+            if text == editorial.get("page_break_before"):
+                lines.append(r"\newpage")
+            lines.append(r"\cvsection{" + escaped + "}")
+        elif kind == "role":
+            if " | " in text:
+                title, dates = text.rsplit(" | ", 1)
+                lines.append(r"\par\addvspace{3pt}\Needspace{30pt}\textbf{" + latex_escape(title) + r"}\hfill\textit{" + latex_escape(dates) + r"}\par")
+            else:
+                lines.append(r"\cvproject{" + escaped + "}")
+        elif kind == "bullet":
+            if not in_list:
+                lines.append(r"\begin{itemize}")
+                in_list = True
+            lines.append(r"\item " + latex_escape(text.removeprefix("- ")))
+        elif kind == "context":
+            lines.append(r"\textit{" + escaped + r"}\par")
+        else:
+            lines.append(escaped + r"\par")
+    if in_list:
+        lines.append(r"\end{itemize}")
+    lines.append(r"\end{document}")
+    (folder / "cv.tex").write_text("\n".join(lines) + "\n")
+    compiler = shutil.which("pdflatex") or "/Library/TeX/texbin/pdflatex"
+    if not Path(compiler).is_file():
+        raise ValueError("Install TeX Live or MacTeX with pdflatex to prepare a CV")
+    result = subprocess.run([compiler, "-interaction=nonstopmode", "-halt-on-error", "-no-shell-escape", "cv.tex"],
+                            cwd=folder, capture_output=True, text=True, timeout=60)
+    if result.returncode:
+        raise ValueError("Reference CV compilation failed; inspect cv.log: " + result.stdout[-2000:])
+    log = (folder / "cv.log").read_text()
+    if "Overfull" in log:
+        raise ValueError("Reference CV has overflowing content; inspect cv.log before use")
+    reader = PdfReader(str(folder / "cv.pdf"))
+    if not two_page and len(reader.pages) != 1:
+        raise ValueError("Default CV must fit one page. Shorten the brief or explicitly select two-page layout.")
+    if two_page and len(reader.pages) != 2:
         raise ValueError("Two-page CV must render to exactly two pages; revise content or page break")
-    result["master_sha256"] = hashlib.sha256((settings.ROOT / "career/master-cv.md").read_bytes()).hexdigest()
-    return result
+    text = "\n".join(page.extract_text() or "" for page in reader.pages)
+    return {"pages": len(reader.pages), "extractable_text": text, "warnings": [],
+            "layout": "reference-latin-modern-two-page" if two_page else "reference-latin-modern", "master_sha256": master_hash}
 
 
 def write_cv(folder, profile, selected, track, editorial=None):

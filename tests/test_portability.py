@@ -56,3 +56,25 @@ def test_privacy_check_catches_staged_secret_after_working_copy_is_clean(tmp_pat
     file.write_text("Clean working copy")
     failures, _ = check(root)
     assert any("(staged): non-example email" in failure for failure in failures)
+
+
+def test_reuse_keeps_reviewed_latex_pdf_and_target_package(job):
+    from pathlib import Path
+
+    from jobsearch import store
+
+    first = workflow.prepare(job["id"])
+    source = first["package"]
+    assert source["quality"]["pages"] == 1
+    assert "cv.tex" in source["file_hashes"]
+    target = store.upsert_job({**job, "company": "Example Studio", "url": "https://example.org/second"})
+    digest = source["file_hashes"]["cv.pdf"]
+    with pytest.raises(ValueError, match="does not match"):
+        workflow.prepare(target["id"], reviewed=(job["id"], "wrong"))
+    assert not store.get_job(target["id"])["package"]
+    reused = workflow.prepare(target["id"], reviewed=(job["id"], digest))
+    folder = Path(reused["folder"])
+    assert (folder / "cv.pdf").read_bytes() == (Path(first["folder"]) / "cv.pdf").read_bytes()
+    assert "Dear Example Studio" in (folder / "cover-letter.md").read_text()
+    assert reused["package"]["cv_family_pdf_sha256"] == digest
+    assert workflow.package_valid(store.get_job(target["id"]))

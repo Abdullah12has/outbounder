@@ -153,7 +153,7 @@ def validate_editorial(editorial, job, profile, selected):
             raise ValueError("Editorial skills must have source evidence")
 
 
-def prepare(job_id, track=None, claim_ids=None, editorial=None, preview=False):
+def prepare(job_id, track=None, claim_ids=None, editorial=None, preview=False, reviewed=None):
     problems = matching.validate_claims()
     if problems:
         raise ValueError("; ".join(problems))
@@ -162,6 +162,21 @@ def prepare(job_id, track=None, claim_ids=None, editorial=None, preview=False):
         raise ValueError("This job is already in progress or closed; preserve its application record")
     if store.excluded(job["company"], job["url"]):
         raise ValueError("Employer excluded")
+    if reviewed:
+        source_id, expected_pdf = reviewed
+        source_job = store.get_job(source_id)
+        if not package_valid(source_job):
+            raise ValueError("Source package is stale or modified")
+        source = source_job["package"]
+        master = hashlib.sha256((settings.ROOT / "career/master-cv.md").read_bytes()).hexdigest()
+        if (source["quality"].get("master_sha256") != master
+                or source["file_hashes"]["cv.pdf"] != expected_pdf
+                or "cv.tex" not in source["file_hashes"]):
+            raise ValueError("Reviewed PDF, LaTeX source or current master does not match")
+        track, claim_ids = source["track"], source["claim_ids"]
+        editorial = source.get("editorial")
+        if editorial:
+            editorial = {**editorial, "job_id": job_id, "listing_hash": job["content_hash"]}
     profile = settings.profile()
     fit = matching.assess(job)
     track = track or fit["track"]
@@ -175,7 +190,15 @@ def prepare(job_id, track=None, claim_ids=None, editorial=None, preview=False):
         version = "preview-" + version
     folder = settings.ARTIFACTS / job_id / version
     folder.mkdir(parents=True, exist_ok=False)
-    quality = write_cv(folder, profile, selected, track, editorial)
+    if reviewed:
+        original = settings.ARTIFACTS / source_id / source["version"]
+        for name in ("cv.pdf", "cv.tex", "cv.md", "cv.txt", "cv.html"):
+            shutil.copyfile(original / name, folder / name)
+            if hashlib.sha256((folder / name).read_bytes()).hexdigest() != source["file_hashes"][name]:
+                raise ValueError("Reviewed CV changed while copying")
+        quality = source["quality"]
+    else:
+        quality = write_cv(folder, profile, selected, track, editorial)
     if not quality["name_present"] or not quality["email_present"] or quality["pages"] > 2:
         raise ValueError(f"CV quality check failed: {quality}")
     (folder / "job-description.txt").write_text(
@@ -245,6 +268,9 @@ def prepare(job_id, track=None, claim_ids=None, editorial=None, preview=False):
         "editorial": editorial,
         "preview": preview,
     }
+    if reviewed:
+        package.update(cv_family=source_id, cv_family_version=source["version"],
+                       cv_family_pdf_sha256=expected_pdf)
     (folder / "manifest.json").write_text(json.dumps(package, indent=2))
     with store.connect() as db:
         if preview:

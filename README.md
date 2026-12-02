@@ -15,7 +15,7 @@ uv run python -m jobsearch doctor
 uv run python -m jobsearch serve
 ```
 
-Open [localhost:8765](http://127.0.0.1:8765). Stop with Ctrl-C. No paid API key or LaTeX installation is required. Use one server process. Do not expose the server to the internet or a shared network.
+Open [localhost:8765](http://127.0.0.1:8765). Stop with Ctrl-C. To generate CVs, install MacTeX or TeX Live with pdflatex, Latin Modern and the LaTeX extra packages. The dashboard can run without TeX. Use one server process. Do not expose the server to the internet or a shared network.
 
 Init copies fictional starter files into career/, config/ and docs/. Running it again preserves existing files. An empty board is expected: there are no enabled discovery sources by default.
 
@@ -39,7 +39,7 @@ Keep personal changes in the local files, **not examples/**. Back up career/, co
 ## Try a safe demo
 
 Use a fresh checkout with the fictional profile still in place. Follow the
-[worked CV example](guides/cv-demo.md) to reproduce a two-page PDF from a sample
+[worked CV example](guides/cv-demo.md) to reproduce a one-page PDF from a sample
 job, master CV, source notes, claim bank and editorial brief. The guide includes
 an agent prompt and an editable LaTeX template for the same fictional candidate.
 
