@@ -123,7 +123,8 @@ def get_job(job_id):
 
 def jobs():
     with connect() as db:
-        return [decode(x) for x in db.execute("SELECT * FROM jobs ORDER BY score DESC, first_seen DESC")]
+        rows = [decode(x) for x in db.execute("SELECT * FROM jobs ORDER BY score DESC, first_seen DESC")]
+    return sorted(rows, key=lambda j: (j.get("fit") or {}).get("interview", {}).get("score", j["score"]), reverse=True)
 
 
 def upsert_job(raw):

@@ -104,7 +104,11 @@ def main():
             }
         elif c == "list":
             result = [
-                {k: j[k] for k in ["id", "company", "title", "location", "status", "score"]} for j in store.jobs()
+                {
+                    **{k: j[k] for k in ["id", "company", "title", "location", "status", "score"]},
+                    "interview_score": (j.get("fit") or {}).get("interview", {}).get("score"),
+                }
+                for j in store.jobs()
             ]
         elif c == "discover":
             result = discovery.discover(args.source)

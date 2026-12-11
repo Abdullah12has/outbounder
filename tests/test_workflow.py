@@ -262,3 +262,13 @@ def test_two_page_editorial_preserves_page_order_and_package(job):
     with pytest.raises(ValueError, match="Page break"):
         workflow.validate_editorial({**brief, "page_break_before": "Nonexistent"}, job,
                                     settings.profile(), workflow.select_claims(job, "ai", ["previous-api"]))
+
+
+def test_interview_likelihood_penalizes_years_seniority_and_finnish(job, monkeypatch):
+    prefs = {**settings.preferences(), "experience_years": 3}
+    monkeypatch.setattr(settings, "preferences", lambda: prefs)
+    base = matching.assess(job)["interview"]["score"]
+    hard = matching.assess({**job, "title": "Senior " + job["title"], "description": job["description"] + " 7+ years of experience required. Fluent Finnish is required."})["interview"]
+    assert hard["years_requested"] == 7
+    assert hard["score"] < base
+    assert len(hard["reasons"]) == 3

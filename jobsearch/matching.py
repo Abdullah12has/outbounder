@@ -122,7 +122,7 @@ def assess(job):
                 flags.append("Application deadline has passed.")
         except ValueError:
             flags.append("Deadline could not be parsed; inspect the listing.")
-    return {
+    result = {
         "score": score,
         "track": track,
         "target_location": bool(city_hits or remote),
@@ -134,6 +134,76 @@ def assess(job):
         "claim_ids": [c["id"] for c, s, h in ranked if s > 0],
         "method": "20 location + 15 title + 45 supported share of recognized skills + up to 20 evidence breadth. Heuristic, not an ATS score; missing evidence needs review.",
         "known_vocabulary": known_tags,
+    }
+    result["interview"] = interview_likelihood(job, result)
+    return result
+
+
+MONTHS = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
+
+
+def experience_years():
+    override = settings.preferences().get("experience_years")
+    if override is not None:
+        return float(override)
+    now = datetime.now()
+    months = set()
+    for role in settings.profile().get("experience", []):
+        dates = role.get("dates", "")
+        found = re.findall(r"(?:([A-Za-z]{3})[a-z]*\.?\s+)?(\d{4})", dates)
+        if not found:
+            continue
+        start = int(found[0][1]) * 12 + MONTHS.get(found[0][0].lower(), 1)
+        if len(found) > 1:
+            stop = int(found[1][1]) * 12 + MONTHS.get(found[1][0].lower(), 12)
+        elif re.search(r"present|current|now", dates, re.I):
+            stop = now.year * 12 + now.month
+        else:
+            stop = start
+        months.update(range(start, stop + 1))
+    return round(len(months) / 12, 1)
+
+
+def interview_likelihood(job, fit):
+    text = job["title"] + "\n" + job.get("description", "")
+    have = experience_years()
+    asked = [
+        int(n)
+        for n in re.findall(
+            r"(\d{1,2})\s*\+?\s*(?:(?:-|to|–)\s*\d{1,2}\s*)?\+?\s*years?(?:['’]s?)?\s+(?:of\s+)?(?:[\w/+.-]+\s+){0,5}?(?:experience|kokemus)",
+            text,
+            re.I,
+        )
+        if 0 < int(n) <= 20
+    ]
+    need = min(asked, default=0)
+    score, reasons = fit["score"], []
+    if need > have:
+        penalty = min(30, round((need - have) * 8))
+        score -= penalty
+        reasons.append(f"asks {need}+ years, candidate has {have}: -{penalty}")
+    if re.search(r"\b(senior|lead|principal|staff|head|architect)\b", job["title"], re.I) and have < 5:
+        score -= 10
+        reasons.append(f"senior-level title with {have} years: -10")
+    if re.search(
+        r"(?:fluen\w*|native|excellent).{0,35}finnish|finnish.{0,35}(?:required|mandatory|must)|sujuva.{0,15}suom",
+        text,
+        re.I,
+    ):
+        score -= 20
+        reasons.append("Finnish appears required: -20")
+    if re.search(r"security clearance|security screening|supo", text, re.I):
+        score -= 5
+        reasons.append("security screening: -5")
+    if "Application deadline has passed." in fit["flags"]:
+        score = 0
+        reasons.append("deadline passed")
+    return {
+        "score": max(0, min(100, score)),
+        "experience_years": have,
+        "years_requested": need,
+        "reasons": reasons,
+        "method": "Fit score minus penalties for requested years above the candidate's, senior titles under 5 years, required Finnish and security screening. Heuristic ranking for application order, not a prediction.",
     }
 
 
