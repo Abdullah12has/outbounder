@@ -186,7 +186,7 @@ def interview_likelihood(job, fit):
         score -= 10
         reasons.append(f"senior-level title with {have} years: -10")
     if re.search(
-        r"(?:fluen\w*|native|excellent).{0,35}finnish|finnish.{0,35}(?:required|mandatory|must)|sujuva.{0,15}suom",
+        r"(?:fluen\w*|native|excellent)[^.]{0,35}finnish|finnish[^.]{0,35}(?:required|mandatory|must)|sujuva.{0,15}suom",
         text,
         re.I,
     ):

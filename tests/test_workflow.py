@@ -272,3 +272,8 @@ def test_interview_likelihood_penalizes_years_seniority_and_finnish(job, monkeyp
     assert hard["years_requested"] == 7
     assert hard["score"] < base
     assert len(hard["reasons"]) == 3
+
+
+def test_interview_likelihood_ignores_finnish_after_english_fluency(job):
+    text = job["description"] + " Fluent in English. Finnish or another Nordic language is an advantage."
+    assert "Finnish appears required: -20" not in matching.assess({**job, "description": text})["interview"]["reasons"]
